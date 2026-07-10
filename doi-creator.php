@@ -9,13 +9,13 @@
  * that starts the plugin.
  *
  * @link              https://etoh.digital
- * @since             1.0.0
+ * @since             1.0.1
  * @package           DOI Generation with Crossref
  *
  * @wordpress-plugin
  * Plugin Name:       DOI Generation with Crossref
  * Description:       A plugin to create and submit DOIs to the CROSSREF API.
- * Version:           504
+ * Version:           505
  * Author:            EtOH Digital 
  * Author URI:        https://etoh.digital
  * License:           GPL-2.0+
@@ -24,14 +24,13 @@
  * Domain Path:       /languages
  */
 
-
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
 #--------------------------------------------
-# add by EtOH_Digital
+# add by web_lover
 #--------------------------------------------
 if( !function_exists('pr') ){
 
@@ -45,7 +44,7 @@ if( !function_exists('pr') ){
 }
 
 #--------------------------------------------
-# end add by EtOH_Digital
+# end add by web_lover
 #--------------------------------------------
 
 
@@ -54,7 +53,7 @@ if( !function_exists('pr') ){
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'DOI_CREATOR_VERSION', '1.0.0' );
+define( 'DOI_CREATOR_VERSION', '1.0.1' );
 define( 'DOI_CREATOR_SLUG', 'doi-creator' );
 define( 'DOI_CREATOR_FILE', __FILE__ );
 define( 'DOI_CREATOR_URL', plugin_dir_url( __FILE__ ) );
@@ -85,7 +84,7 @@ register_deactivation_hook( __FILE__, 'deactivate_doi_creator' );
 
 
 #--------------------------------------------
-# add by EtOH_Digital
+# add by web_lover
 #--------------------------------------------
 
 require_once plugin_dir_path( __FILE__ ) . 'wl_modules/wl_helpers.php';
@@ -138,7 +137,7 @@ function experiment(){
 #--------------------------------------------------------------------------
 
 #--------------------------------------------
-# end add by EtOH_Digital
+# end add by web_lover
 #--------------------------------------------
 
 

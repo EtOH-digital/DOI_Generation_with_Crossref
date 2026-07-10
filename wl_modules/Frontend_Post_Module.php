@@ -3,9 +3,9 @@
 /**
  *
  * @package Frontend_Post_Module
- * @author Arafat | Arafat.dml@gmail.com
- * @find me in fiver fiverr.com/web_lover
- * @date April/08/2024 01:34 Am
+ * @author EtOH Digital | support@etoh.fr
+ * @find me on etoh.digital
+ * @date May/23/2024 18:28 pm
  * 
  */
 
