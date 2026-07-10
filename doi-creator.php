@@ -103,6 +103,55 @@ require_once plugin_dir_path( __FILE__ ) . 'wl_modules/wp_core_heartbit_module.p
 
 require plugin_dir_path( __FILE__ ) . 'includes/class-doi-creator.php';
 
+/**
+ * One-time migration from the legacy serialized doi_creator_options array
+ * to individual sap_doi_* options (shared naming convention with
+ * ScholariaPress). Runs once: if none of the new options exist yet and the
+ * legacy option is still present, copy the values over. The legacy option
+ * is left in place as a safety net — a future cleanup can remove it once
+ * the migration is confirmed reliable in production.
+ */
+function doi_creator_maybe_migrate_options_to_individual() {
+	$legacy = get_option( 'doi_creator_options' );
+
+	if ( ! is_array( $legacy ) ) {
+		return;
+	}
+
+	$map = array(
+		'deposit_user_name' => 'sap_doi_deposit_username',
+		'deposit_password'  => 'sap_doi_deposit_password',
+		'login_id'          => 'sap_doi_test_username',
+		'api_password'      => 'sap_doi_test_password',
+		'deposit_endpoint'  => 'sap_doi_deposit_endpoint',
+		'test_endpoint'     => 'sap_doi_test_endpoint',
+		'doi_prefix'        => 'sap_doi_prefix',
+		'api_env'           => 'sap_doi_mode',
+		'auto_submit'       => 'sap_doi_auto_submit',
+		'email'             => 'sap_doi_error_email',
+	);
+
+	foreach ( $map as $new_option ) {
+		if ( false !== get_option( $new_option, false ) ) {
+			// At least one new option already exists — migration already ran (or was set up manually). Don't overwrite.
+			return;
+		}
+	}
+
+	foreach ( $map as $legacy_key => $new_option ) {
+		if ( isset( $legacy[ $legacy_key ] ) ) {
+			update_option( $new_option, $legacy[ $legacy_key ] );
+		}
+	}
+
+	// issn is shared with ScholariaPress's existing sap_issn (same Dublin Core
+	// concept, confirmed identical value on staging) — only fill it in if empty.
+	if ( isset( $legacy['issn'] ) && ! get_option( 'sap_issn', false ) ) {
+		update_option( 'sap_issn', $legacy['issn'] );
+	}
+}
+add_action( 'plugins_loaded', 'doi_creator_maybe_migrate_options_to_individual', 1 );
+
 function wl_doi_new_modules(){
 	Admin_Post_Module::get_instance();
 	Frontend_Post_Module::get_instance();
