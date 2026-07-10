@@ -30,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 #--------------------------------------------
-# add by web_lover
+# add by EtOH_Digital
 #--------------------------------------------
 if( !function_exists('pr') ){
 
@@ -44,7 +44,7 @@ if( !function_exists('pr') ){
 }
 
 #--------------------------------------------
-# end add by web_lover
+# end add by EtOH_Digital
 #--------------------------------------------
 
 
@@ -84,7 +84,7 @@ register_deactivation_hook( __FILE__, 'deactivate_doi_creator' );
 
 
 #--------------------------------------------
-# add by web_lover
+# add by EtOH_Digital
 #--------------------------------------------
 
 require_once plugin_dir_path( __FILE__ ) . 'wl_modules/wl_helpers.php';
@@ -137,7 +137,7 @@ function experiment(){
 #--------------------------------------------------------------------------
 
 #--------------------------------------------
-# end add by web_lover
+# end add by EtOH_Digital
 #--------------------------------------------
 
 
