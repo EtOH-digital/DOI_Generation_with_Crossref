@@ -3,9 +3,9 @@
 /**
  *
  * @package Admin_Post_Module
- * @author Arafat | Arafat.dml@gmail.com
- * @find me in fiver fiverr.com/web_lover
- * @date April/07/2024 01:34 Am
+ * @author EtOH Digital | support@etoh.fr
+ * @find me on etoh.digital
+ * @date May/23/2024 18:28 pm
  * 
  */
 
@@ -99,47 +99,41 @@ class Admin_Post_Module {
 
     }
 
-    function get_contributer($post_content){
-
+    function get_contributer($post_content) {
         $file_path = __DIR__.'/../my_html_content.txt';
-
         file_put_contents($file_path, $post_content);
 
         $authors_arr = array();
 
-        // Remove <sup> tags and their contents
-        $html_string_cleaned = preg_replace('/<sup>.*?<\/sup>/', '', $post_content);
+        // Define the regex pattern to match the specific structure
+        $pattern = '/<div id="publication-author".*?>.*?<div>.*?<p>.*?<span>(.*?)<\/span>/s';
 
-        // Extract authors' names using regular expression
-        preg_match_all('/<span>(.*?)<\/span>/', $html_string_cleaned, $matches);
+        // Perform the regex match
+        if (preg_match($pattern, $post_content, $matches)) {
+            // Extract the matched content within the specific span
+            $authors_string = $matches[1];
 
-        $authors_array = array();
+            // Remove <sup> tags and their contents from the extracted string
+            $authors_string_cleaned = preg_replace('/<sup>.*?<\/sup>/', '', $authors_string);
 
-        if(isset($matches[1])) {
+            // Split comma-separated names
+            $individual_authors = explode(',', $authors_string_cleaned);
             
-            foreach($matches[1] as $authors) {
-                // Split comma-separated names
-                $individual_authors = explode(',', $authors);
-                
-                foreach ($individual_authors as $author) {
-                    // Separate first name and last name based on white space
-                    $names = explode(' ', trim($author));
-                    $first_name = isset($names[0]) ? $names[0] : '';
-                    $last_name = isset($names[1]) ? $names[1] : '';
+            foreach ($individual_authors as $author) {
+                // Separate first name and last name based on white space
+                $names = explode(' ', trim($author));
+                $first_name = isset($names[0]) ? $names[0] : '';
+                $last_name = isset($names[1]) ? $names[1] : '';
 
-                    if( $first_name && $last_name ){
-                        $authors_arr[] = array('first_name' => $first_name, 'last_name' => $last_name);
-                    }
-                    
-
+                if ($first_name && $last_name) {
+                    $authors_arr[] = array('first_name' => $first_name, 'last_name' => $last_name);
                 }
             }
-        
         }
 
         return $authors_arr;
-
     }
+
 
     function force_get_contributer($html_content) {
         
@@ -149,9 +143,9 @@ class Admin_Post_Module {
 
             // Regular expression pattern to match the first <p> tag with the specified style
             // $pattern = '/<p\s+style="font-weight:\s*400;\s*">(.*?)<\/p>/s';
-
-            $pattern = '/<h2>Authors<\/h2>.*?<p>(.*?)<\/p>/s';
-
+            // $pattern = '/<h2>Authors<\/h2>.*?<p>(.*?)<\/p>/s';
+            //edit Alexandre 2024-05-23
+            $pattern = '/<div id="publication-author".*?>.*?<div>.*?<p>.*?<span>(.*?)<\/span>/s';
 
             // Match the first paragraph with the specified style using regular expression
             if (preg_match($pattern, $html_content, $matches)) {
@@ -213,7 +207,19 @@ class Admin_Post_Module {
 
     }
 
-    function get_doi_redirect_to_url(){
+    function get_doi_redirect_to_url( $post_id =  NULL ){
+
+        if( $post_id ){
+
+           $post_id = absint( $post_id );
+           $guid = get_the_guid($post_id);
+           
+           if( $guid ){
+                return $guid;
+           }  
+
+        }
+
         $doi_redirect_to = 'https://ives-openscience.eu/40134/';
 
         return $doi_redirect_to;
@@ -751,7 +757,7 @@ class Admin_Post_Module {
         $create_or_get_timestamp        = $this->create_or_get_timestamp();
         $create_doi_batch_id            = $this->create_doi_batch_id( $conference_paper_title );
         $create_or_get_doi              = $this->create_or_get_doi( $post_id );
-        $get_doi_redirect_to_url        = $this->get_doi_redirect_to_url();
+        $get_doi_redirect_to_url        = $this->get_doi_redirect_to_url( $post_id );
 
         $get_xml_filename_for_doi       = $this->get_xml_filename_for_doi( $post_id );
 
