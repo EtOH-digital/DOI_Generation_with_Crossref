@@ -4,14 +4,7 @@ $nonce = wp_create_nonce('submit_doi_nonce');
 
 # add by web_lover
 
-$options = get_option('doi_creator_options', []);
-
-// pr($options);
-
-$issn_val = NULL;
-if( isset( $options['issn'] ) ){
-    $issn_val = $options['issn'];
-}
+$issn_val = get_option( 'sap_issn', '' ) ?: NULL;
 
 # end add by web_lover
 

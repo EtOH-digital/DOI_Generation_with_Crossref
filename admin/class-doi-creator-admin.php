@@ -91,7 +91,8 @@ class Doi_Creator_Admin {
     }
 
     function register_settings(){
-        register_setting('doi-creator-settings', 'doi_creator_options');
+        // Réglages désormais gérés par ScholariaPress > Métadonnées (options individuelles sap_doi_*).
+        // Voir doi-creator.php pour la migration depuis l'ancien doi_creator_options.
     }
 
     function admin_menu(){

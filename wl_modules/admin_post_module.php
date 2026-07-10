@@ -188,8 +188,7 @@ class Admin_Post_Module {
 
     function create_or_get_doi( $post_id ){
 
-        $options = get_option('doi_creator_options', []);
-        $doi_prefix = isset($options['doi_prefix']) ? esc_attr($options['doi_prefix']) : '';
+        $doi_prefix = esc_attr( get_option( 'sap_doi_prefix', '' ) );
 
         $post_doi_suffix = get_post_meta( $post_id, 'post_doi_suffix', true );
         if( !$post_doi_suffix ){
@@ -295,25 +294,23 @@ class Admin_Post_Module {
     # If you pass a key it will return only that value
     function get_api_config_data( $key = false ){
 
-        $options = get_option('doi_creator_options', []);
-
-        $deposit_user_name  = isset($options['deposit_user_name']) ? esc_attr($options['deposit_user_name']) : '';
-        $deposit_password   = isset($options['deposit_password']) ? esc_attr($options['deposit_password']) : '';
-        $issn               = isset($options['issn']) ? esc_attr($options['issn']) : '';
+        $deposit_user_name  = esc_attr( get_option( 'sap_doi_deposit_username', '' ) );
+        $deposit_password   = esc_attr( get_option( 'sap_doi_deposit_password', '' ) );
+        $issn               = esc_attr( get_option( 'sap_issn', '' ) );
 
 
-        $login_id           = isset($options['login_id']) ? esc_attr($options['login_id']) : '';
-        $api_password       = isset($options['api_password']) ? esc_attr($options['api_password']) : '';
+        $login_id           = esc_attr( get_option( 'sap_doi_test_username', '' ) );
+        $api_password       = esc_attr( get_option( 'sap_doi_test_password', '' ) );
 
-        $deposit_endpoint   = isset($options['deposit_endpoint']) ? esc_attr($options['deposit_endpoint']) : '';
-        $test_endpoint      = isset($options['test_endpoint']) ? esc_attr($options['test_endpoint']) : '';
+        $deposit_endpoint   = esc_attr( get_option( 'sap_doi_deposit_endpoint', '' ) );
+        $test_endpoint      = esc_attr( get_option( 'sap_doi_test_endpoint', '' ) );
 
-        $email              = isset($options['email']) ? esc_attr($options['email']) : '';
+        $email              = esc_attr( get_option( 'sap_doi_error_email', '' ) );
 
-        $api_env            = isset($options['api_env']) ? esc_attr($options['api_env']) : '';
+        $api_env            = esc_attr( get_option( 'sap_doi_mode', '' ) );
 
-        $auto_submit        = isset($options['auto_submit']) && $options['auto_submit'] == 'yes';
-        $doi_prefix         = isset($options['doi_prefix']) ? esc_attr($options['doi_prefix']) : '';
+        $auto_submit        = get_option( 'sap_doi_auto_submit', '' ) == 'yes';
+        $doi_prefix         = esc_attr( get_option( 'sap_doi_prefix', '' ) );
 
 
 
@@ -356,8 +353,7 @@ class Admin_Post_Module {
 
         $date_time      = date("Y-m-d H:i:s");
 
-        $options        = get_option('doi_creator_options', []);
-        $api_env        = isset($options['api_env']) ? esc_attr($options['api_env']) : '';
+        $api_env        = esc_attr( get_option( 'sap_doi_mode', '' ) );
         $generated_doi  = get_post_meta( $post_id, 'post_doi', true );
 
         $data_to_save = array (
@@ -376,25 +372,23 @@ class Admin_Post_Module {
 
     function if_auto_submit_then_submit_xml( $post_id ){
 
-        $options = get_option('doi_creator_options', []);
-
-        $deposit_user_name  = isset($options['deposit_user_name']) ? esc_attr($options['deposit_user_name']) : '';
-        $deposit_password   = isset($options['deposit_password']) ? esc_attr($options['deposit_password']) : '';
-        $issn               = isset($options['issn']) ? esc_attr($options['issn']) : '';
+        $deposit_user_name  = esc_attr( get_option( 'sap_doi_deposit_username', '' ) );
+        $deposit_password   = esc_attr( get_option( 'sap_doi_deposit_password', '' ) );
+        $issn               = esc_attr( get_option( 'sap_issn', '' ) );
 
 
-        $login_id           = isset($options['login_id']) ? esc_attr($options['login_id']) : '';
-        $api_password       = isset($options['api_password']) ? esc_attr($options['api_password']) : '';
+        $login_id           = esc_attr( get_option( 'sap_doi_test_username', '' ) );
+        $api_password       = esc_attr( get_option( 'sap_doi_test_password', '' ) );
 
-        $deposit_endpoint   = isset($options['deposit_endpoint']) ? esc_attr($options['deposit_endpoint']) : '';
-        $test_endpoint      = isset($options['test_endpoint']) ? esc_attr($options['test_endpoint']) : '';
+        $deposit_endpoint   = esc_attr( get_option( 'sap_doi_deposit_endpoint', '' ) );
+        $test_endpoint      = esc_attr( get_option( 'sap_doi_test_endpoint', '' ) );
 
-        $email              = isset($options['email']) ? esc_attr($options['email']) : '';
+        $email              = esc_attr( get_option( 'sap_doi_error_email', '' ) );
 
-        $api_env            = isset($options['api_env']) ? esc_attr($options['api_env']) : '';
+        $api_env            = esc_attr( get_option( 'sap_doi_mode', '' ) );
 
-        $auto_submit        = isset($options['auto_submit']) && $options['auto_submit'] == 'yes';
-        $doi_prefix         = isset($options['doi_prefix']) ? esc_attr($options['doi_prefix']) : '';
+        $auto_submit        = get_option( 'sap_doi_auto_submit', '' ) == 'yes';
+        $doi_prefix         = esc_attr( get_option( 'sap_doi_prefix', '' ) );
 
         if( $auto_submit ){
 
@@ -488,19 +482,18 @@ class Admin_Post_Module {
     {
         if (isset($post_id) && $post_id) {
             //options data
-            $options = get_option('doi_creator_options', []);
 
             // add by web_lover
-            $deposit_user_name = isset($options['deposit_user_name']) ? esc_attr($options['deposit_user_name']) : '';
-            $deposit_password = isset($options['deposit_password']) ? esc_attr($options['deposit_password']) : '';
-            $issn = isset($options['issn']) ? esc_attr($options['issn']) : '';
+            $deposit_user_name = esc_attr( get_option( 'sap_doi_deposit_username', '' ) );
+            $deposit_password = esc_attr( get_option( 'sap_doi_deposit_password', '' ) );
+            $issn = esc_attr( get_option( 'sap_issn', '' ) );
             // end add by web_lover
-            
-            $login_id = isset($options['login_id']) ? esc_attr($options['login_id']) : '';
-            $api_password = isset($options['api_password']) ? esc_attr($options['api_password']) : '';
-            $deposit_endpoint = isset($options['deposit_endpoint']) ? esc_attr($options['deposit_endpoint']) : '';
-            $test_endpoint = isset($options['test_endpoint']) ? esc_attr($options['test_endpoint']) : '';
-            $api_env = isset($options['api_env']) ? esc_attr($options['api_env']) : '';
+
+            $login_id = esc_attr( get_option( 'sap_doi_test_username', '' ) );
+            $api_password = esc_attr( get_option( 'sap_doi_test_password', '' ) );
+            $deposit_endpoint = esc_attr( get_option( 'sap_doi_deposit_endpoint', '' ) );
+            $test_endpoint = esc_attr( get_option( 'sap_doi_test_endpoint', '' ) );
+            $api_env = esc_attr( get_option( 'sap_doi_mode', '' ) );
 
             $xml_filename = $this->get_xml_filename_for_doi( $post_id );
 
@@ -594,10 +587,8 @@ class Admin_Post_Module {
         $get_xml_filename_for_doi       = $this->get_xml_filename_for_doi( $post_id );
         $get_xml_file_path              = $this->get_xml_file_save_path( $post_id );
 
-        $options = get_option('doi_creator_options', []);
-
-        $deposit_user_name  = isset($options['deposit_user_name']) ? esc_attr($options['deposit_user_name']) : '';
-        $email              = isset($options['email']) ? esc_attr($options['email']) : '';
+        $deposit_user_name  = esc_attr( get_option( 'sap_doi_deposit_username', '' ) );
+        $email              = esc_attr( get_option( 'sap_doi_error_email', '' ) );
 
         # End variable
 
