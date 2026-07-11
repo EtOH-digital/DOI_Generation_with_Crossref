@@ -49,7 +49,7 @@ $issn_val = get_option( 'sap_issn', '' ) ?: NULL;
         <hr>
 
         <label for="doi_redirect_to_url"><?php _e('Doi Redirect to Url *'); ?></label>
-        <input class="form-control" type="text" name="doi_redirect_to_url" id="doi_redirect_to_url" placeholder="doi redirect url" value="https://ives-openscience.eu/40134/"  required>
+        <input class="form-control" type="text" name="doi_redirect_to_url" id="doi_redirect_to_url" placeholder="doi redirect url" value=""  required>
         <hr>
 
         <br>
