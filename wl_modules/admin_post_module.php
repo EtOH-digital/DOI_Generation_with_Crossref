@@ -389,7 +389,7 @@ class Admin_Post_Module {
 
         $config_arr =  array(
             'deposit_user_name' => $deposit_user_name,
-            'deposit_password'  => deposit_password,
+            'deposit_password'  => $deposit_password,
             'issn'              => $issn,
             'login_id'          => $login_id,
             'api_password'      => $api_password,
